@@ -1,5 +1,4 @@
 #include "database.h"
-
 void print_levels() {
     FILE *fp = fopen(DB_LEVELS, "rb");
     if (!fp) {
@@ -13,7 +12,5 @@ void print_levels() {
     }
     fclose(fp);
 }
-
 Levels *get_level(int id) { return (Levels *)select_record(DB_LEVELS, id, sizeof(Levels), 0); }
-
 int update_level(int id, Levels *l) { return update_record(DB_LEVELS, id, l, sizeof(Levels), 0); }

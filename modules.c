@@ -1,5 +1,4 @@
 #include "database.h"
-
 void print_all_modules() {
     FILE *fp = fopen(DB_MODULES, "rb");
     if (!fp) {
@@ -13,12 +12,9 @@ void print_all_modules() {
     }
     fclose(fp);
 }
-
 Modules *get_module(int id) {
     // offset 0, chunki id birinchi maydon
     return (Modules *)select_record(DB_MODULES, id, sizeof(Modules), 0);
 }
-
 int insert_module(Modules *m) { return insert_record(DB_MODULES, m, sizeof(Modules)); }
-
 int update_module(int id, Modules *m) { return update_record(DB_MODULES, id, m, sizeof(Modules), 0); }
